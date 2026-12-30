@@ -8,6 +8,7 @@ const EN = {
   "Le premier jour doit être avant le dernier": "The first day must come before the last.",
   "Période trop longue ou hors limites (5 ans au plus)": "This period is too long or out of range (5 years at most).",
   "La période ne peut pas finir dans le futur": "The period cannot end in the future.",
+  "Non autorisé": "Not allowed.",
   "Utilisateur introuvable": "User not found.",
   "Mise à jour introuvable": "Update not found.",
   "Rapport introuvable": "Report not found.",

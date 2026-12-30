@@ -1,0 +1,11 @@
+# Fichiers inutiles (ou secrets) dans la version en ligne
+.env
+*.env
+production*
+venv/
+.history/
+__pycache__/
+tests/
+exemples/
+donnees/
+.pytest_cache/

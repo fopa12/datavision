@@ -38,6 +38,8 @@ class Settings(BaseSettings):
     clientflow_url: str = ""
     clientflow_secret: str = ""
 
+    cron_secret: str = ""  # protège la mise à jour automatique de chaque nuit
+
     business_timezone: str = "America/Winnipeg"
     company_name: str = "Kamershoes Canada"
     transfer_days: int = 21  # jours entre la décision d'envoyer et l'arrivée à Winnipeg (fabrication non comprise)

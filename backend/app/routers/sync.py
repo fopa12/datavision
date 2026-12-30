@@ -1,15 +1,17 @@
+import hmac
 from datetime import datetime
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Response, status
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config import settings
 from app.database import get_session
 from app.deps import get_current_user, require_roles
 from app.models import QualityIssue, Role, RunStatus, Severity, SyncRun, User
-from app.services import clientflow, stockmaster
+from app.services import clientflow, quality, stockmaster
 
 router = APIRouter(prefix="/sync", tags=["Mises à jour"])
 SOURCES = {"stockmaster": stockmaster, "clientflow": clientflow}
@@ -44,6 +46,22 @@ async def sync_source(source: Literal["stockmaster", "clientflow"], _: User = De
     if run.status == RunStatus.FAILED:
         raise HTTPException(status.HTTP_502_BAD_GATEWAY, run.message)
     return run
+
+
+@router.get("/cron", include_in_schema=False)
+async def every_night(response: Response, authorization: str = Header(""), session: AsyncSession = Depends(get_session)):
+    """
+    Appelée chaque nuit par Vercel, avec « Authorization: Bearer CRON_SECRET ».
+    Une application en panne n'empêche pas de lire l'autre. Le contrôle des données se fait toujours à la fin.
+    """
+    if not settings.cron_secret or not hmac.compare_digest(authorization.encode(), f"Bearer {settings.cron_secret}".encode()):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Non autorisé")
+    runs = {name: await source.sync(session) for name, source in SOURCES.items()}
+    results = {name: run.message if run.status == RunStatus.FAILED else "ok" for name, run in runs.items()}
+    await quality.run_check(session)
+    if any(value != "ok" for value in results.values()):
+        response.status_code = status.HTTP_502_BAD_GATEWAY  # visible en rouge dans le journal de Vercel
+    return results
 
 
 @router.get("/runs", response_model=list[RunOut])

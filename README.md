@@ -61,7 +61,7 @@ Elle prévoit en général 7,5 % trop peu. L'écran « Stock à prévoir » l'af
 ## Choix techniques / Engineering decisions
 
 - **Les clients sont anonymes.** StockMaster et ClientFlow transforment l'e-mail en code avec une clé que DataVision ne reçoit jamais. / *Customers are anonymous: emails become codes using a key DataVision never receives.*
-- **Une mise à jour est complète, ou n'a pas eu lieu.** Tout est lu avant d'écrire, dans une seule transaction, sans doublon si on recommence. / *An update is all or nothing: everything is read first, then written in one idempotent transaction.*
+- **Une mise à jour est complète, ou n'a pas eu lieu.** Tout est lu avant d'écrire, dans une seule transaction, sans doublon si on recommence. Chaque nuit, elle se lance toute seule. / *An update is all or nothing: everything is read first, then written in one idempotent transaction, every night.*
 - **« On ne sait pas » n'est pas zéro.** Sans historique, l'écran le dit au lieu d'afficher une fausse hausse. / *Unknown is not zero: without history, the screen says so instead of showing a false increase.*
 - **Rien n'est corrigé en silence.** Les anomalies sont signalées, et l'import d'un fichier dit ce qu'il a compris ou changé. / *Nothing is fixed silently: anomalies are reported, and file import states what it understood or changed.*
 - **Des graphiques sans bibliothèque**, en SVG, lisibles au clavier et en tableau. / *Charts without a library: plain SVG, readable by keyboard and as a table.*
@@ -69,7 +69,7 @@ Elle prévoit en général 7,5 % trop peu. L'écran « Stock à prévoir » l'af
 
 ## Technologies
 
-FastAPI, SQLAlchemy 2 (async), PostgreSQL (schéma en étoile / star schema), pandas, Alembic, fpdf2, pytest (146 tests), React 19, Vite, Playwright, GitHub Actions.
+FastAPI, SQLAlchemy 2 (async), PostgreSQL (schéma en étoile / star schema), pandas, Alembic, fpdf2, pytest (147 tests), React 19, Vite, Playwright, GitHub Actions, Vercel, Neon.
 
 ## Lancer le projet / Run it locally
 

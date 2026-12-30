@@ -5,7 +5,8 @@ import pandas as pd
 import pytest
 
 from app.config import settings
-from app.services import analytics, datasets
+from app.models import RunStatus, SyncRun
+from app.services import analytics, clientflow, datasets, stockmaster
 from tests.test_analytics import shop  # noqa: F401
 
 
@@ -39,3 +40,27 @@ def test_empty_months_stay_on_the_chart():
     frame.loc[0, "Date"] = pd.Timestamp("1990-01-01")
     with pytest.raises(datasets.FileError, match="Trop de périodes"):
         by("sum", "day")
+
+
+async def test_nightly_update_needs_the_secret_and_survives_a_failure(client, monkeypatch):
+    calls = []
+
+    def fake(name, failed):
+        async def sync(session):
+            calls.append(name)
+            run = SyncRun(source=name, status=RunStatus.FAILED if failed else RunStatus.OK, message=f"{name} ne répond pas" if failed else None)
+            session.add(run)
+            await session.commit()
+            return run
+        return sync
+    monkeypatch.setattr(stockmaster, "sync", fake("stockmaster", True))
+    monkeypatch.setattr(clientflow, "sync", fake("clientflow", False))
+    assert (await client.get("/api/sync/cron")).status_code == 401  # aucun secret réglé : porte fermée
+    monkeypatch.setattr(settings, "cron_secret", "secret-de-la-nuit")
+    assert (await client.get("/api/sync/cron", headers={"Authorization": "Bearer autre"})).status_code == 401
+    assert not calls
+    r = await client.get("/api/sync/cron", headers={"Authorization": "Bearer secret-de-la-nuit"})
+    assert r.status_code == 502 and r.json() == {"stockmaster": "stockmaster ne répond pas", "clientflow": "ok"}
+    assert calls == ["stockmaster", "clientflow"]
+    monkeypatch.setattr(stockmaster, "sync", fake("stockmaster", False))
+    assert (await client.get("/api/sync/cron", headers={"Authorization": "Bearer secret-de-la-nuit"})).status_code == 200

@@ -1,0 +1,71 @@
+Atelier de Douala - dépenses 2026 (exemple fictif);;;;;
+;;;;;
+Date;Catégorie;Fournisseur;Courriel;Montant;Payé
+05/01/2026;Cuir;Tannerie du Wouri;ventes@tannerie-wouri.example;594 000,00;oui
+08/01/2026;Fournitures;Mercerie Akwa;contact@mercerie-akwa.example;59 900,00;oui
+15/01/2026;Cuir;Tannerie du Wouri;ventes@tannerie-wouri.example;634 700,00;oui
+19/01/2026;Cuir;Cuirs Bassa;info@cuirs-bassa.example;242 000,00;oui
+22/01/2026;Emballage;Cartons Deïdo;cartons@deido.example;57 800,00;oui
+25/01/2026;Emballage;Cartons Deïdo;cartons@deido.example;56 500,00;non
+30/01/2026;Transport;Fret Aérien Littoral;fret@littoral.example;389 300,00;oui
+08/02/2026;Fournitures;Mercerie Akwa;contact@mercerie-akwa.example;88 200,00;oui
+12/02/2026;Transport;Fret Aérien Littoral;fret@littoral.example;385 900,00;oui
+16/02/2026;;Fret Aérien Littoral;fret@littoral.example;254 700,00;oui
+22/02/2026;Transport;Fret Aérien Littoral;fret@littoral.example;184 200,00;oui
+26/02/2026;Cuir;Cuirs Bassa;info@cuirs-bassa.example;730 700,00;oui
+03/03/2026;Fournitures;Outillage Bali;outillage@bali.example;91 800,00;non
+06/03/2026;Fournitures;Mercerie Akwa;contact@mercerie-akwa.example;56 800,00;oui
+12/03/2026;Transport;Fret Aérien Littoral;fret@littoral.example;382 600,00;oui
+21/03/2026;Cuir;Cuirs Bassa;info@cuirs-bassa.example;803 200,00;oui
+30/03/2026;Transport;Fret Aérien Littoral;fret@littoral.example;231 500,00;oui
+30/03/2026;Transport;Fret Aérien Littoral;fret@littoral.example;231 500,00;oui
+07/04/2026;Cuir;Cuirs Bassa;info@cuirs-bassa.example;858 600,00;oui
+15/04/2026;Fournitures;Outillage Bali;outillage@bali.example;62 600,00;non
+20/04/2026;Cuir;Cuirs Bassa;info@cuirs-bassa.example;552 700,00;oui
+23/04/2026;Transport;Fret Aérien Littoral;fret@littoral.example;240 700,00;oui
+27/04/2026;Transport;Fret Aérien Littoral;fret@littoral.example;132 200,00;oui
+03/05/2026;Fournitures;Mercerie Akwa;contact@mercerie-akwa.example;68 400,00;non
+08/05/2026;Fournitures;Outillage Bali;outillage@bali.example;61 900,00;non
+12/05/2026;Cuir;Tannerie du Wouri;ventes@tannerie-wouri.example;423 200,00;oui
+15/05/2026;Transport;Fret Aérien Littoral;fret@littoral.example;227 800,00;oui
+19/05/2026;Transport;Fret Aérien Littoral;fret@littoral.example;409 700,00;oui
+23/05/2026;Fournitures;Mercerie Akwa;contact@mercerie-akwa.example;71 900,00;non
+01/06/2026;Emballage;Cartons Deïdo;cartons@deido.example;46 100,00;oui
+04/06/2026;Transport;Fret Aérien Littoral;fret@littoral.example;122 600,00;oui
+08/06/2026;Transport;Fret Aérien Littoral;fret@littoral.example;268 300,00;oui
+11/06/2026;Cuir;Tannerie du Wouri;ventes@tannerie-wouri.example;742 700,00;oui
+16/06/2026;Fournitures;Mercerie Akwa;contact@mercerie-akwa.example;39 300,00;oui
+20/06/2026;Fournitures;Outillage Bali;outillage@bali.example;90 900,00;oui
+23/06/2026;Cuir;Cuirs Bassa;info@cuirs-bassa.example;668 600,00;oui
+28/06/2026;Cuir;Tannerie du Wouri;ventes@tannerie-wouri.example;539 300,00;oui
+04/07/2026;Fournitures;Mercerie Akwa;contact@mercerie-akwa.example;79 700,00;oui
+11/07/2026;Transport;Fret Aérien Littoral;fret@littoral.example;366 900,00;oui
+19/07/2026;Emballage;Cartons Deïdo;cartons@deido.example;54 000,00;oui
+23/07/2026;Transport;Fret Aérien Littoral;fret@littoral.example;369 200,00;oui
+30/07/2026;Cuir;Tannerie du Wouri;ventes@tannerie-wouri.example;823 000,00;oui
+08/08/2026;Emballage;Cartons Deïdo;cartons@deido.example;73 600,00;oui
+17/08/2026;Cuir;Cuirs Bassa;info@cuirs-bassa.example;552 800,00;oui
+20/08/2026;Fournitures;Outillage Bali;outillage@bali.example;46 000,00;oui
+27/08/2026;Emballage;Cartons Deïdo;cartons@deido.example;73 000,00;non
+01/09/2026;Emballage;Cartons Deïdo;cartons@deido.example;25 300,00;oui
+05/09/2026;Transport;Fret Aérien Littoral;fret@littoral.example;197 200,00;oui
+12/09/2026;Emballage;Cartons Deïdo;cartons@deido.example;79 600,00;oui
+21/09/2026;Fournitures;Mercerie Akwa;contact@mercerie-akwa.example;62 900,00;oui
+30/09/2026;Cuir;Tannerie du Wouri;ventes@tannerie-wouri.example;635 000,00;oui
+05/10/2026;Cuir;Cuirs Bassa;info@cuirs-bassa.example;665 700,00;oui
+08/10/2026;Fournitures;Mercerie Akwa;contact@mercerie-akwa.example;28 700,00;oui
+15/10/2026;Emballage;Cartons Deïdo;cartons@deido.example;60 100,00;oui
+21/10/2026;Fournitures;Outillage Bali;outillage@bali.example;32 400,00;oui
+25/10/2026;Cuir;Tannerie du Wouri;ventes@tannerie-wouri.example;732 200,00;oui
+29/10/2026;Transport;Fret Aérien Littoral;fret@littoral.example;200 600,00;oui
+02/11/2026;Cuir;Tannerie du Wouri;ventes@tannerie-wouri.example;794 900,00;oui
+09/11/2026;Transport;Fret Aérien Littoral;fret@littoral.example;121 900,00;non
+14/11/2026;Emballage;Cartons Deïdo;cartons@deido.example;74 200,00;non
+21/11/2026;Cuir;Tannerie du Wouri;ventes@tannerie-wouri.example;728 900,00;oui
+30/11/2026;Transport;Fret Aérien Littoral;fret@littoral.example;409 100,00;oui
+09/12/2026;Cuir;Tannerie du Wouri;ventes@tannerie-wouri.example;676 500,00;oui
+12/12/2026;Fournitures;Outillage Bali;outillage@bali.example;79 900,00;oui
+18/12/2026;Fournitures;Mercerie Akwa;contact@mercerie-akwa.example;85 400,00;oui
+22/12/2026;Cuir;Tannerie du Wouri;ventes@tannerie-wouri.example;712 400,00;oui
+25/12/2026;Fournitures;Mercerie Akwa;contact@mercerie-akwa.example;70 100,00;oui
+Total;;;;19 782 500,00;
